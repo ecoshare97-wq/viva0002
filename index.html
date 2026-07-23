@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>초등 5학년 사회: 조선 시대 보충 학습 퀴즈</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Google Sans', 'Roboto', sans-serif; }
+    </style>
+</head>
+<body class="bg-sky-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="bg-indigo-600 text-white shadow-md py-4 px-6">
+        <div class="max-w-3xl mx-auto flex items-center justify-between">
+            <h1 class="text-lg sm:text-xl font-bold flex items-center gap-2">
+                <span>📜</span> 5학년 사회: 조선 시대 보물 탐험 퀴즈
+            </h1>
+            <span class="text-xs bg-indigo-500 py-1 px-3 rounded-full font-medium hidden sm:inline-block">로그인 없이 바로 풀기</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-3xl w-full mx-auto p-4 sm:p-6 flex flex-col justify-center gap-6">
+        
+        <!-- Welcome Screen -->
+        <section id="welcome-section" class="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-sky-100 flex flex-col items-center text-center gap-5">
+            <div class="text-5xl">🧭</div>
+            <div class="flex flex-col gap-2">
+                <h2 class="font-bold text-xl text-indigo-900">조선 시대 역사 탐험을 시작해볼까요?</h2>
+                <p class="text-sm text-slate-600 max-w-md">
+                    배웠던 조선 시대의 역사적 사건과 인물들을 퀴즈로 척척 풀어보세요. 재미있는 해설을 통해 꼼꼼하게 실력을 다질 수 있답니다!
+                </p>
+            </div>
+            
+            <div class="w-full max-w-xs flex flex-col gap-3 text-left">
+                <label for="student-name" class="text-xs font-semibold text-slate-700">여러분의 이름을 적어주세요:</label>
+                <input type="text" id="student-name" 
+                    class="w-full p-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                    placeholder="예: 김민준">
+            </div>
+
+            <button id="start-btn" 
+                class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold py-3 px-8 rounded-2xl transition shadow-md flex items-center gap-2">
+                <span>✨</span> 퀴즈 풀기 시작!
+            </button>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-section" class="hidden bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-sky-100 flex flex-col gap-6">
+            <!-- Progress & Score Header -->
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                <span id="question-progress" class="text-xs font-bold text-indigo-600 uppercase tracking-wider">문제 1 / 5</span>
+                <span id="current-score" class="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">맞춘 개수: 0개</span>
+            </div>
+
+            <!-- Question Box -->
+            <div class="flex flex-col gap-2">
+                <h3 id="question-text" class="text-base sm:text-lg font-bold text-slate-800 leading-snug"></h3>
+            </div>
+
+            <!-- Options Box -->
+            <div id="options-container" class="flex flex-col gap-3">
+                <!-- 동적으로 생성되는 선택지 버튼들 -->
+            </div>
+
+            <!-- Explanation Feedback Box (Hidden initially) -->
+            <div id="feedback-box" class="hidden bg-indigo-50 border border-indigo-100 p-4 rounded-2xl flex flex-col gap-2">
+                <span id="feedback-title" class="text-xs font-bold text-indigo-700 flex items-center gap-1.5">
+                    <span>💡</span> 선생님의 알기 쉬운 역사 해설
+                </span>
+                <p id="feedback-text" class="text-sm text-slate-700 leading-relaxed"></p>
+                <div class="flex justify-end mt-2">
+                    <button id="next-btn" 
+                        class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold py-2.5 px-6 rounded-xl transition shadow-sm">
+                        다음 문제로 ➔
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-section" class="hidden bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-sky-100 flex flex-col items-center text-center gap-6">
+            <div class="text-5xl">🎉</div>
+            <div class="flex flex-col gap-2">
+                <h2 id="result-title" class="font-bold text-xl text-indigo-900">역사 탐험 완주 성공!</h2>
+                <p id="result-desc" class="text-sm text-slate-600"></p>
+            </div>
+
+            <!-- Summary Table of Answers -->
+            <div class="w-full flex flex-col gap-3 text-left">
+                <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider">문제별 채점 결과 요약</h4>
+                <div id="summary-list" class="flex flex-col gap-2 max-h-60 overflow-y-auto pr-1">
+                    <!-- 채점 결과 리스트가 동적으로 들어감 -->
+                </div>
+            </div>
+
+            <div class="flex gap-3 w-full max-w-xs">
+                <button id="restart-btn" 
+                    class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold py-3 px-4 rounded-2xl transition">
+                    🔄 다시 풀기
+                </button>
+                <button id="share-btn" 
+                    class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold py-3 px-4 rounded-2xl transition shadow-sm">
+                    🔗 결과 공유하기
+                </button>
+            </div>
+        </section>
+
+        <!-- Error Notification Box -->
+        <section id="error-section" class="hidden bg-rose-50 border border-rose-200 p-4 rounded-xl text-rose-700 text-sm font-medium text-center">
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-6 text-xs text-slate-400">
+        초등 5학년 사회 조선 시대 보충 학습 시스템 &copy; 2026
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const welcomeSection = document.getElementById('welcome-section');
+            const quizSection = document.getElementById('quiz-section');
+            const resultSection = document.getElementById('result-section');
+            const errorSection = document.getElementById('error-section');
+
+            const studentNameInput = document.getElementById('student-name');
+            const startBtn = document.getElementById('start-btn');
+            
+            const questionProgress = document.getElementById('question-progress');
+            const currentScoreEl = document.getElementById('current-score');
+            const questionText = document.getElementById('question-text');
+            const optionsContainer = document.getElementById('options-container');
+            
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackText = document.getElementById('feedback-text');
+            const nextBtn = document.getElementById('next-btn');
+
+            const resultTitle = document.getElementById('result-title');
+            const resultDesc = document.getElementById('result-desc');
+            const summaryList = document.getElementById('summary-list');
+            const restartBtn = document.getElementById('restart-btn');
+            const shareBtn = document.getElementById('share-btn');
+
+            // 5학년 사회 조선 시대 핵심 퀴즈 데이터 (5문제)
+            const quizData = [
+                {
+                    question: "고려를 무너뜨리고 1392년에 새로운 나라 '조선'을 건국한 인물은 누구인가요?",
+                    options: ["1) 왕건", "2) 이성계", "3) 이방원"],
+                    answerIndex: 1,
+                    explanation: "이성계는 군사적 능력을 바탕으로 위화도 회군을 이끌고 돌아와 고려를 무찌른 뒤, 신진 사대부들과 함께 한양(지금의 서울)을 도읍으로 삼아 조선을 건국했어요."
+                },
+                {
+                    question: "조선의 제4대 왕으로, 백성들이 자신의 뜻을 쉽게 표현할 수 있도록 '훈민정음'을 창제한 왕은 누구인가요?",
+                    options: ["1) 태종 이방원", "2) 세종대왕", "3) 영조"],
+                    answerIndex: 1,
+                    explanation: "세종대왕은 한자가 어려워 뜻을 제대로 전하지 못하는 백성들을 불쌍히 여겨, 누구나 쉽고 빠르게 배울 수 있는 우리 글자 '훈민정음(한글)'을 만들고 과학 기구인 측우기, 장영실의 자격루 등을 발명하게 했어요."
+                },
+                {
+                    question: "임진왜란 때 거북선을 이끌고 바다에서 왜군의 수군을 무찌르며 큰 공을 세운 조선의 장군은 누구인가요?",
+                    options: ["1) 을지문덕", "2) 강감찬", "3) 이순신"],
+                    answerIndex: 2,
+                    explanation: "이순신 장군은 임진왜란 당시 옥포 해전, 한산도 대첩, 명량 대첩 등 수많은 전투에서 단 한 번도 지지 않고 승리하여 조선의 바다를 지켜냈어요. 이때 거북선이 아주 큰 활약을 했답니다!"
+                },
+                {
+                    question: "조선 시대에 왕을 보좌하고 정사를 총괄하던 최고 관청의 이름은 무엇인가요?",
+                    options: ["1) 의정부", "2) 집현전", "3) 규장각"],
+                    answerIndex: 0,
+                    explanation: "의정부는 조선 시대 영의정, 좌의정, 우의정 등 최고 재상들이 모여 나라의 중요한랏 정책을 논의하고 왕을 보좌하던 최고 중앙 행정 기관이에요."
+                },
+                {
+                    question: "조선 후기에 백성들의 생활을 실제로 돕고 나라를 풍요롭게 만들고자 연구하던 학문 흐름을 무엇이라고 부르나요?",
+                    options: ["1) 성리학", "2) 실학", "3) 불교"],
+                    answerIndex: 1,
+                    explanation: "조선 후기에는 글만 읽는 것보다 '농사를 짓는 법, 의학, 역사' 등 백성들의 삶에 직접 도움이 되는 실용적인 학문인 '실학'이 발달했어요. 정약용 같은 학자들이 대표적이에요."
+                }
+            ];
+
+            let currentQuestionIndex = 0;
+            let score = 0;
+            let studentName = "";
+            let userAnswersHistory = [];
+
+            startBtn.addEventListener('click', () => {
+                const name = studentNameInput.value.trim();
+                if (!name) {
+                    showError("퀴즈를 시작하려면 이름을 입력해주세요!");
+                    return;
+                }
+                studentName = name;
+                hideError();
+                welcomeSection.classList.add('hidden');
+                quizSection.classList.remove('hidden');
+                loadQuestion();
+            });
+
+            function loadQuestion() {
+                feedbackBox.classList.add('hidden');
+                const q = quizData[currentQuestionIndex];
+                questionProgress.textContent = `문제 ${currentQuestionIndex + 1} / ${quizData.length}`;
+                currentScoreEl.textContent = `맞춘 개수: ${score}개`;
+                questionText.textContent = q.question;
+
+                optionsContainer.innerHTML = '';
+                q.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.textContent = opt;
+                    btn.className = "w-full text-left p-4 border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 rounded-2xl text-sm font-medium transition shadow-sm";
+                    btn.addEventListener('click', () => handleAnswer(idx));
+                    optionsContainer.appendChild(btn);
+                });
+            }
+
+            function handleAnswer(selectedIndex) {
+                // 모든 선택지 버튼 비활성화
+                const buttons = optionsContainer.querySelectorAll('button');
+                buttons.forEach(btn => btn.disabled = true);
+
+                const q = quizData[currentQuestionIndex];
+                const isCorrect = selectedIndex === q.answerIndex;
+
+                if (isCorrect) {
+                    score++;
+                    currentScoreEl.textContent = `맞춘 개수: ${score}개`;
+                    buttons[selectedIndex].classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'font-bold');
+                } else {
+                    buttons[selectedIndex].classList.add('bg-rose-50', 'border-rose-400', 'text-rose-900');
+                    buttons[q.answerIndex].classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'font-bold');
+                }
+
+                userAnswersHistory.push({
+                    question: q.question,
+                    isCorrect: isCorrect,
+                    userChoice: q.options[selectedIndex],
+                    correctChoice: q.options[q.answerIndex]
+                });
+
+                // 해설 박스 출력
+                feedbackText.textContent = q.explanation;
+                feedbackBox.classList.remove('hidden');
+            }
+
+            nextBtn.addEventListener('click', () => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < quizData.length) {
+                    loadQuestion();
+                } else {
+                    showResult();
+                }
+            });
+
+            function showResult() {
+                quizSection.classList.add('hidden');
+                resultSection.classList.remove('hidden');
+
+                resultTitle.textContent = `${studentName} 어린이, 역사 탐험 완주 축하해요! 🎉`;
+                resultDesc.textContent = `총 5문제 중 ${score}문제를 맞혔어요. 조선 시대의 흐름을 아주 훌륭하게 복습했네요!`;
+
+                summaryList.innerHTML = '';
+                userAnswersHistory.forEach((item, index) => {
+                    const div = document.createElement('div');
+                    div.className = `p-3 rounded-xl border text-xs flex flex-col gap-1 ${item.isCorrect ? 'bg-emerald-50/50 border-emerald-200' : 'bg-rose-50/50 border-rose-200'}`;
+                    div.innerHTML = `
+                        <div class="font-bold text-slate-800">Q${index+1}. ${item.question}</div>
+                        <div class="flex justify-between text-slate-600">
+                            <span>내 답: <strong class="${item.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${item.userChoice}</strong></span>
+                            <span>정답: <strong class="text-emerald-700">${item.correctChoice}</strong></span>
+                        </div>
+                    `;
+                    summaryList.appendChild(div);
+                });
+            }
+
+            restartBtn.addEventListener('click', () => {
+                currentQuestionIndex = 0;
+                score = 0;
+                userAnswersHistory = [];
+                resultSection.classList.add('hidden');
+                welcomeSection.classList.remove('hidden');
+                studentNameInput.value = '';
+            });
+
+            shareBtn.addEventListener('click', () => {
+                const dummyUrl = window.location.href;
+                const tempInput = document.createElement('input');
+                document.body.appendChild(tempInput);
+                tempInput.value = dummyUrl;
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                alert("퀴즈 공유 링크가 복사되었습니다! 패들렛이나 클래스룸에 붙여넣어 친구들에게 공유해보세요.");
+            });
+
+            function showError(msg) {
+                errorSection.textContent = msg;
+                errorSection.classList.remove('hidden');
+            }
+
+            function hideError() {
+                errorSection.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
